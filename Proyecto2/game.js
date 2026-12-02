@@ -4,8 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const levelSelect = document.querySelector('#level-select');
     const resultGame = document.querySelector('#result-game');
     const timer = document.querySelector("#timer");
-    /*let bombAmmount = 20
-    console.log(grid);*/
+
     const levels = {
         easy: {cols: 9, rows: 9, mines: 10, cellsize: 40},
         intermediate: {cols:16, rows: 16, mines: 40, cellsize: 34},
