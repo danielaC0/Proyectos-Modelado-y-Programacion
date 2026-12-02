@@ -220,15 +220,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         flagsLeft.textContent = totalMines-flagsUsed
     }
-    /*Funcion para el temporizador
-    let timerInterval : Number;
-    const [timerSeconds, setTimerSeconds] = createSignal(0);
-    const startTimer = () => {
-        timerInterval = setInterval(() => {
-            setTimerSeconds(timerSeconds() + 1);
-        }, 1000);
-    };
-    */
+    
     if(levelSelect){
         levelSelect.addEventListener('change', (e) =>{
             initGame(e.target.value);

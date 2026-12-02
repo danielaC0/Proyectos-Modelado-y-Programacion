@@ -1,14 +1,33 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    background-color:slategray;
+    color:azure;
+}
+
 .container {
     width: fit-content;
     margin-left: 50px;
     margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    background-color: #22262e;
+    border: 1px solid #343a46;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 .grid {
     box-sizing: content-box;
     display: flex;
     flex-wrap: wrap;
-    background-color: #dcd6bc;
-    border: 10px solid #dcd6bc;
+    background-color:darkgray;
+    border: 10px solid darkgray;
     margin-bottom: 10px;
 }
 
@@ -16,7 +35,7 @@
 
 .square{
     box-sizing: border-box;
-    border: solid 1px red;
+    border: solid 1px black;
     font-size: 20px;
     text-align: center;
     font-family: "Roboto Mono", monospace;
@@ -25,7 +44,7 @@
 
 #flags-left, #timer{
     font-weight: 700;
-    color: #38bdf8;
+    color:darkgoldenrod;
     font-variant-numeric: tabular-nums;
 }
 
@@ -39,4 +58,10 @@
 .square.mines{
     background-color: #f8b4b4;
     border: solid 1px black;
+}
+
+.square.checked{
+    background-color: #595b5e;
+    border: 1px solid #343a46;
+    cursor: default;
 }
