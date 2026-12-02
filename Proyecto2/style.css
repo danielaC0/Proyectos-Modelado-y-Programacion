@@ -12,6 +12,8 @@
     margin-bottom: 10px;
 }
 
+
+
 .square{
     box-sizing: border-box;
     border: solid 1px red;
@@ -26,6 +28,22 @@
     font-family: "Roboto Mono", monospace;
     font-size: 14px;
 }
+
+#timer{
+    font-variant-numeric: tabular-nums;
+}
+
+.timer{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #1f2937;
+    border-radius: 6px;
+}
+
 .square.mines{
     background-color: #f8b4b4;
     border: solid 1px black;

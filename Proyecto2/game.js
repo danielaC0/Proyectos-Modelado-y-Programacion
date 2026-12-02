@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const flagsLeft = document.querySelector('#flags-left');
     const levelSelect = document.querySelector('#level-select');
     const resultGame = document.querySelector('#result-game');
+    const timer = document.querySelector("#timer");
     /*let bombAmmount = 20
     console.log(grid);*/
     const levels = {
@@ -12,6 +13,8 @@ document.addEventListener('DOMContentLoaded', function() {
     };
     const order = ['easy', 'intermediate', 'hard'];
     let actualLevelKey = 'easy';
+    let secondsPassed = 0;
+    let timeInterval = null;
     let currentCols = 0;
     let currentRows = 0;
     let totalMines = 0;
@@ -19,8 +22,10 @@ document.addEventListener('DOMContentLoaded', function() {
     let isGameOver = false;
     let squares = [];
 
+
     /*Inicializacion del juego*/
     function initGame(levelKey){
+        
         actualLevelKey = levelKey;
         const {cols, rows, mines, cellsize} = levels[levelKey];
 
@@ -81,6 +86,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     /*Usar click izquierdo para mostrar las casillas*/
     function leftClick(square){
+        if(secondsPassed == 0 && !isGameOver){
+            startTimer();
+        }
         if(isGameOver || square.classList.contains('checked') || square.classList.contains('flag')){
             return;
         }
@@ -89,6 +97,34 @@ document.addEventListener('DOMContentLoaded', function() {
             return; 
         }
         revealSquare(square);
+    }
+
+    /*Contador*/
+    function updateTimer(){
+        if(timer){
+            timer.textContent = String(secondsPassed);
+        }
+    }
+
+    function stopTimer(){
+        if(timeInterval != null){
+            clearInterval(timeInterval);
+            timeInterval= null;
+        }
+    }
+
+    function startTimer(){
+        stopTimer();
+        secondsPassed=0;
+        updateTimer();
+        timeInterval = setInterval(() => {
+            if(isGameOver){
+                stopTimer();
+                return;
+            }
+            secondsPassed++;
+            updateTimer();
+        }, 1000);
     }
     /*direcciones de las casillas vecinas*/
     const directions = [ [-1,-1], [-1,0], [-1,1], [0,-1], [0,1], [1,-1],[1,0], [1,1]];
@@ -184,7 +220,15 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         flagsLeft.textContent = totalMines-flagsUsed
     }
-    
+    /*Funcion para el temporizador
+    let timerInterval : Number;
+    const [timerSeconds, setTimerSeconds] = createSignal(0);
+    const startTimer = () => {
+        timerInterval = setInterval(() => {
+            setTimerSeconds(timerSeconds() + 1);
+        }, 1000);
+    };
+    */
     if(levelSelect){
         levelSelect.addEventListener('change', (e) =>{
             initGame(e.target.value);
@@ -198,13 +242,15 @@ document.addEventListener('DOMContentLoaded', function() {
             if(sq.classList.contains('mine')){
                 sq.classList.add('checked', 'reveal-mine');
                 sq.textContent = '💣';
+ 
             }
         });
 
         visitedSquare.style.backgroundColor = '#e05252';
         if(resultGame){
-            resultGame.textContent ='El juego ha terminado!';
+            resultGame.textContent = 'El juego ha terminado!';
         }
+        stopTimer();
     }
 
     /*Cuando el jugador gane el nivel, podemos pasar al siguiente*/
