@@ -112,11 +112,11 @@ if(levelSelect){
         });
     }
 
- if(restartBtn){
+ if(restartBtn) {
     restartBtn.addEventListener('click', () => {
         initGame(actualLevelKey);
     });
-}
+ }
     
     initGame(actualLevelKey);
 });
