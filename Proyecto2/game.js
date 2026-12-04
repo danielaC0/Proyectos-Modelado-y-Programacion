@@ -95,10 +95,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     startTimer();
         }
         game.clickIndex(i);
-        if(game.isGameOver {
+        if (game.isGameOver) {
             stopTimer();
         }
-        
     });
 
     //conectamos el tablero y las casillas 
