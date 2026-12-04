@@ -26,8 +26,19 @@ class FlaggedState extends CellState {
     }
 
     rightClick(cell, game){
+        cell.setState(new HiddenState());
+        game.flagsUsed--;
+    }
+    getClassName() {
+        return 'flag';
+    }
+}
+class RevealedState extends CellState {
+    leftClick(cell, game) {
     }
 
+    rightClick(cell, game) {
+    }
     getClassName() {
         return 'checked';
     }
