@@ -8,7 +8,7 @@ class DomSquaresRenderer extends GameRenderer {
     constructor(){
         super();
         this.flagsLeftElement = document.querySelector('#flags-left');
-        this.resultGameElement = document.querySelector('#resultGame'); || document.querySelector('#result-game');
+        this.resultGameElement = document.querySelector('#resultGame') || document.querySelector('#result-game');
     }
 
     renderBoard(board, square, game) {
