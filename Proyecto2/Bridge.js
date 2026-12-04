@@ -8,7 +8,7 @@ class DomSquaresRenderer extends GameRenderer {
     constructor(){
         super();
         this.flagsLeftElement = document.querySelector('#flags-left');
-        this.resultGameElement = document.querySelector('#result-game'); || document.querySelector('#result-game');
+        this.resultGameElement = document.querySelector('#resultGame'); || document.querySelector('#result-game');
     }
 
     renderBoard(board, square, game) {
@@ -20,20 +20,20 @@ class DomSquaresRenderer extends GameRenderer {
 
                 if (!squareElement) continue;
 
-                square.className = 'square';
-                square.textContent = '';
-                square.dataset.mines = String(cell.adjacentMines);
+                squareElement.className = 'square';
+                squareElement.textContent = '';
+                squareElement.dataset.mines = String(cell.adjacentMines);
 
                 if (cell.state instanceof FlaggedState) {
-                    square.classList.add('flag');
-                    square.textContent = '🚩';
+                    squareElement.classList.add('flag');
+                    squareElement.textContent = '🚩';
                 } else if (cell.state instanceof RevealedState) {
-                    square.classList.add('checked');
+                    squareElement.classList.add('checked');
                     if (cell.isMine) {
-                        square.classList.add('mine');
-                        square.textContent = '💣';
+                        squareElement.classList.add('mines');
+                        squareElement.textContent = '💣';
                     } else if (cell.adjacentMines > 0) {
-                        square.textContent = String(cell.adjacentMines);
+                        squareElement.textContent = String(cell.adjacentMines);
                     }
                 }
             }
@@ -79,7 +79,7 @@ class MinesweeperGame {
         const col = index % this.board.cols;
         const cell = this.board.grid[row][col];
 
-        cell.onClick(this);
+        cell.onLeftClick(this);
         this.sync();
     }
 
