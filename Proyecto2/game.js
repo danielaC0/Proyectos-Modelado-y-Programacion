@@ -88,13 +88,14 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     /*Usar click izquierdo para mostrar las casillas*/
     square.addEventListener('click', function () {
-                if (game.isGameOver) return;
-
-                if (!hasStarted) {
-                    hasStarted = true;
-                    startTimer();
+        if (game.isGameOver) return;
+        
+        if (!hasStarted) {
+            hasStarted = true;
+            startTimer();
         }
         game.clickIndex(i);
+        
         if (game.isGameOver) {
             stopTimer();
         }
