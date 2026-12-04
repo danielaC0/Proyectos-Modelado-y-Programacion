@@ -83,9 +83,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 game.flagIndex(i);
             });
             
-            grid.appendChild(square);
-            squares.push(square);
-        }
     /*Usar click izquierdo para mostrar las casillas*/
     square.addEventListener('click', function () {
         if (game.isGameOver) return;
@@ -100,7 +97,9 @@ document.addEventListener('DOMContentLoaded', function() {
             stopTimer();
         }
     });
-
+    grid.appendChild(square);
+    squares.push(square);
+}
     //conectamos el tablero y las casillas 
         
     game.setupGame(board, squares);
