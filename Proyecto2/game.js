@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const squares=[];
         const totalSquares = board.rows * board.cols;
 
-        for(let i = 0; i < totalSquares; i++){
+       for (let i = 0; i < totalSquares; i++) {
             const square = document.createElement('div')
             square.classList.add('square');
             square.style.width = `${board.cellSize}px`;
@@ -82,8 +82,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (game.isGameOver) return;
                 game.flagIndex(i);
             });
-            
-    /*Usar click izquierdo para mostrar las casillas*/
+    
+    /*Click izquierdo para mostrar las casillas*/
     square.addEventListener('click', function () {
         if (game.isGameOver) return;
         
@@ -97,13 +97,12 @@ document.addEventListener('DOMContentLoaded', function() {
             stopTimer();
         }
     });
+            
     grid.appendChild(square);
     squares.push(square);
 }
     //conectamos el tablero y las casillas 
-        
     game.setupGame(board, squares);
-}
     
 if(levelSelect){
         levelSelect.addEventListener('change', (e) =>{
