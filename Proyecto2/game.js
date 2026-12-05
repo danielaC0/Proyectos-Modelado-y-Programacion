@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if(levelSelect){
             levelSelect.value = levelKey;
         }
-//construimos tablero con Builder
+        //construimos tablero con Builder
         const director = new BoardDirector(getBuilder(levelKey));
         director.constructBoard();
         const board = director.getBoard();
@@ -83,38 +83,38 @@ document.addEventListener('DOMContentLoaded', function() {
                 game.flagIndex(i);
             });
     
-    /*Click izquierdo para mostrar las casillas*/
-    square.addEventListener('click', function () {
-        if (game.isGameOver) return;
+            /*Click izquierdo para mostrar las casillas*/
+            square.addEventListener('click', function () {
+                if (game.isGameOver) return;
         
-        if (!hasStarted) {
-            hasStarted = true;
-            startTimer();
-        }
-        game.clickIndex(i);
+                if (!hasStarted) {
+                    hasStarted = true;
+                    startTimer();
+                }
+                game.clickIndex(i);
         
-        if (game.isGameOver) {
-            stopTimer();
-        }
-    });
+                if (game.isGameOver) {
+                    stopTimer();
+                }
+            });
             
-    grid.appendChild(square);
-    squares.push(square);
-}
-    //conectamos el tablero y las casillas 
-    game.setupGame(board, squares);
+            grid.appendChild(square);
+            squares.push(square);
+        }
+        //conectamos el tablero y las casillas 
+        game.setupGame(board, squares);
     }  
-if(levelSelect){
+    if(levelSelect){
         levelSelect.addEventListener('change', (e) =>{
             initGame(e.target.value);
         });
     }
 
- if(restartBtn) {
-    restartBtn.addEventListener('click', () => {
-        initGame(actualLevelKey);
-    });
- }
+    if(restartBtn) {
+        restartBtn.addEventListener('click', () => {
+            initGame(actualLevelKey);
+        });
+    }
     
     initGame(actualLevelKey);
 });
