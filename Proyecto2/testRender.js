@@ -1,6 +1,4 @@
-import { GameRenderer } from './Bridge.js';
-
-export class TestRenderer extends GameRenderer {
+class TestRenderer extends GameRenderer {
     constructor() {
         super();
         this.boardSnapshots = [];
