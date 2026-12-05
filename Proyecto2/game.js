@@ -80,6 +80,10 @@ document.addEventListener('DOMContentLoaded', function() {
             square.addEventListener('contextmenu', function(e){
                 e.preventDefault();
                 if (game.isGameOver) return;
+                if (!hasStarted) {
+                    hasStarted = true;
+                    startTimer();
+                }
                 game.flagIndex(i);
             });
     
