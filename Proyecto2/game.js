@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     const grid = document.querySelector('.grid');
     const levelSelect = document.querySelector('#level-select');
-    const resultGame = document.querySelector('#result-game');
+    const resultGame = document.querySelector('#resultGame');
     const restartBtn = document.querySelector('#restart-btn');
     const timer = document.querySelector("#timer");
     
@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
     //conectamos el tablero y las casillas 
     game.setupGame(board, squares);
-    
+    }  
 if(levelSelect){
         levelSelect.addEventListener('change', (e) =>{
             initGame(e.target.value);
