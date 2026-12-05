@@ -1,10 +1,10 @@
-class CellState {
+export class CellState {
     leftClick(cell, game) {}
     rightClick(cell, game) {}
     getClassName() {return '';}
 }
 
-class HiddenState extends CellState {
+export class HiddenState extends CellState {
     leftClick(cell, game){
         game.revealCell(cell.row, cell.col);
     }
@@ -21,7 +21,7 @@ class HiddenState extends CellState {
     }
 }
 
-class FlaggedState extends CellState {
+export class FlaggedState extends CellState {
     leftClick(cell, game){
     }
 
@@ -33,7 +33,7 @@ class FlaggedState extends CellState {
         return 'flag';
     }
 }
-class RevealedState extends CellState {
+export class RevealedState extends CellState {
     leftClick(cell, game) {
     }
 
@@ -44,7 +44,7 @@ class RevealedState extends CellState {
     }
 }
 
-class Cell {
+export class Cell {
     constructor(row, col) {
         this.row = row;
         this.col = col;
