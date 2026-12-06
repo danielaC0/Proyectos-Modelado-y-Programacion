@@ -66,3 +66,7 @@ class Cell {
     }
     
 }
+
+if (typeof module !== 'undefined') {
+    module.exports = { CellState, HiddenState, FlaggedState, RevealedState, Cell };
+}
