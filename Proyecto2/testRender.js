@@ -39,3 +39,5 @@ class TestRenderer extends GameRenderer {
         return this.flagHistory[this.flagHistory.length - 1] ?? null;
     }
 }
+
+module.exports = { TestRenderer };
