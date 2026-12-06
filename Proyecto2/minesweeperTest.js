@@ -46,6 +46,29 @@ function createBoardFromCells(rows, cols, mineCoords = []) {
 }
 
 describe('Pruebas unitarias del motor con TestRenderer y patrón State', () => {
+        it('construye correctamente los 3 niveles de dificultad con BoardBuilder', () => {
+        const easyDirector = new BoardDirector(new EasyBoardBuilder());
+        easyDirector.constructBoard();
+        const easyBoard = easyDirector.getBoard();
+        assert.equal(easyBoard.rows, 9);
+        assert.equal(easyBoard.cols, 9);
+        assert.equal(easyBoard.mines, 10);
+
+        const medDirector = new BoardDirector(new IntermediateBoardBuilder());
+        medDirector.constructBoard();
+        const medBoard = medDirector.getBoard();
+        assert.equal(medBoard.rows, 16);
+        assert.equal(medBoard.cols, 16);
+        assert.equal(medBoard.mines, 40);
+
+        const hardDirector = new BoardDirector(new HardBoardBuilder());
+        hardDirector.constructBoard();
+        const hardBoard = hardDirector.getBoard();
+        assert.equal(hardBoard.rows, 16);
+        assert.equal(hardBoard.cols, 30);
+        assert.equal(hardBoard.mines, 99);
+    });
+    
     it('expande casillas vacías conectadas sin perder la partida', () => {
         const renderer = new TestRenderer();
         const game = new MinesweeperGame(renderer);
