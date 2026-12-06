@@ -1,12 +1,10 @@
-import { FlaggedState, RevealedState } from './CellState.js';
-
-export class GameRenderer {
+class GameRenderer {
     renderBoard(board, square, game) {}
     updateFlags(flagsLeft) {}
-    updateResult(message) {}
+    updateMessage(message) {}
 }
 
-export class DomSquaresRenderer extends GameRenderer {
+class DomSquaresRenderer extends GameRenderer {
     constructor(){
         super();
         this.flagsLeftElement = document.querySelector('#flags-left');
@@ -55,7 +53,7 @@ export class DomSquaresRenderer extends GameRenderer {
     }
 }
 
-export class MinesweeperGame {
+class MinesweeperGame {
     constructor(renderer) {
         this.board = null;
         this.renderer = renderer;
