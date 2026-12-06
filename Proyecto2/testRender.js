@@ -1,3 +1,5 @@
+const { GameRenderer } = require('./Bridge.js');
+
 class TestRenderer extends GameRenderer {
     constructor() {
         super();
