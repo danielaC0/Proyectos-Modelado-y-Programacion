@@ -1,5 +1,8 @@
 if (typeof require !== 'undefined') {
-    var { HiddenState, FlaggedState, RevealedState } = require('./CellState.js');
+    const stateMod = require('./CellState.js');
+    globalThis.HiddenState = stateMod.HiddenState;
+    globalThis.FlaggedState = stateMod.FlaggedState;
+    globalThis.RevealedState = stateMod.RevealedState;
 }
 
 class GameRenderer {
