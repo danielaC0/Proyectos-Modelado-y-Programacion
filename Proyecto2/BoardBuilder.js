@@ -107,4 +107,7 @@ class BoardDirector {
     }
 }
 
+if (typeof module !== 'undefined') {
+    module.exports = { Board, BoardBuilder, EasyBoardBuilder, IntermediateBoardBuilder, HardBoardBuilder, BoardDirector };
+}
 
