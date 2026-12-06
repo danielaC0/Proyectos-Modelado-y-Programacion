@@ -72,8 +72,7 @@ describe('Pruebas unitarias del motor con TestRenderer y patrón State', () => {
     it('expande casillas vacías conectadas sin perder la partida', () => {
         const renderer = new TestRenderer();
         const game = new MinesweeperGame(renderer);
-        // Tablero 3x3 con mina solo en (2, 2) -> índice 8
-        const board = createBoardFromCells(3, 3, [[2, 2]]);
+        const board = createBoardFromCells(3, 3, [[1, 2], [2, 1], [2, 2]]);
 
         game.setupGame(board, []);
         game.clickIndex(0); // Clic en (0, 0)
