@@ -1,3 +1,7 @@
+if (typeof require !== 'undefined') {
+    var { HiddenState, FlaggedState, RevealedState } = require('./CellState.js');
+}
+
 class GameRenderer {
     renderBoard(board, square, game) {}
     updateFlags(flagsLeft) {}
