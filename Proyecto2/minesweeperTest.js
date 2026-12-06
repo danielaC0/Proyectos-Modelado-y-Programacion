@@ -1,13 +1,10 @@
-import { describe, it } from 'node:test';
-import assert from 'node:assert/strict';
-import {
-    Cell,
-    FlaggedState,
-    HiddenState,
-    RevealedState
-} from './CellState.js'; // Ajusta la ruta si Cell / estados están en otro archivo
-import {MinesweeperGame} from './Bridge.js'
-import { TestRenderer } from './testRender.js';
+const { describe, it } = require('node:test');
+const assert = require('node:assert/strict');
+
+const { Cell, FlaggedState, HiddenState, RevealedState } = require('./CellState.js');
+const { EasyBoardBuilder, IntermediateBoardBuilder, HardBoardBuilder, BoardDirector } = require('./BoardBuilder.js');
+const { MinesweeperGame } = require('./Bridge.js');
+const { TestRenderer } = require('./testRender.js');
 
 function createBoardFromCells(rows, cols, mineCoords = []) {
     const mineSet = new Set(mineCoords.map(([r, c]) => `${r},${c}`));
