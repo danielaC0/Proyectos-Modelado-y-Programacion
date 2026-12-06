@@ -160,3 +160,7 @@ class MinesweeperGame {
         this.renderer.updateFlags(this.totalMines - this.flagsUsed);
     }
 }
+
+if (typeof module !== 'undefined') {
+    module.exports = { GameRenderer, DomSquaresRenderer, MinesweeperGame };
+}
