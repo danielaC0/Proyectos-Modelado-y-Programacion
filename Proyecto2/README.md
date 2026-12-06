@@ -3,6 +3,7 @@ Integrantes del Equipo:
 2. Delgadillo Rodriguez Erika Gabriela
 3. Martinez Flores Ashley
 4. Rodriguez Becerril Alejandro
+
 Este repositorio contiene el clasico juego de **Buscaminas**. Para jugar este divertido juego solo se necesita un navegador web (Chrome, Firefox, Edge, etc.) para jugarlo.
 El juego no requiere de ningun servidor o instalacion de algun programa externo, solo debes de seguir los siguientes pasos:
 1. Clona este repositorio en tu maquina o descarga el codigo en formato **`.zip`**.
