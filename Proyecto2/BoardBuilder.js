@@ -1,3 +1,7 @@
+if (typeof require !== 'undefined') {
+    var { Cell } = require('./CellState.js');
+}
+
 class Board {
     constructor() {
         this.rows = 0;
