@@ -1,5 +1,5 @@
 if (typeof require !== 'undefined') {
-    var { Cell } = require('./CellState.js');
+    globalThis.Cell = require('./CellState.js').Cell;
 }
 
 class Board {
