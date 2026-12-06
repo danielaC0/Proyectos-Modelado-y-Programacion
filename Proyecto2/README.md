@@ -15,4 +15,5 @@ En la parte inferior puedes cambiar la dificultad entre facil (tamaño 9x9), med
 Si nunca lo has jugado los controles que debes conocer para jugarlo son:
 1. **Clic Izquierdo:** Descubre una casilla.
 2. **Clic Derecho:** Coloca o quita una bandera sobre una casilla sospechosa.
+
 **Haz el mejor tiempo posible y pasa horas superando tus records**.
